@@ -1,7 +1,19 @@
-import React from 'react';
-import { NavLink } from 'react-router';
+import React, { use } from 'react';
+import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../Context/AuthContext/AuthContext';
 
 const Navbar = () => {
+  const {user,signOutUser}=use(AuthContext);
+
+  const handleSignOut=()=>{
+    signOutUser()
+    .then((result)=>{
+      console.log(result)
+    })
+    .catch(error=>{
+       console.log(error)
+    })
+  }
     const links=<>
      <li><NavLink to='/'>Home</NavLink></li>
         <li><NavLink to='/'>Donar</NavLink></li>
@@ -20,7 +32,7 @@ const Navbar = () => {
       {links}
       </ul>
     </div>
-    <a className="btn btn-ghost text-xl">daisyUI</a>
+    <a className="btn btn-ghost text-xl">Donate Blood</a>
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
@@ -28,7 +40,9 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    <a className="btn">Button</a>
+    <Link to='/register'className="btn">Register</Link>
+   {user ?
+    <a onClick={handleSignOut} className="btn">Sign Out</a>:<Link className='text-blue-500 bg-green-200 p-3 ' to="/login">Login</Link>}
   </div>
 </div> 
         </div>

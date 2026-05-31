@@ -27,15 +27,7 @@ const Login = () => {
       });
     }
 
-//        const handleGoogleSignIn = () => {
-//     signInWithGoogle()
-//       .then((result) => {
-//         console.log(result);
-//       })
-//       .catch((error) => {
-//         console.log(error);
-//       });
-//   };
+
     return (
        <div className="hero bg-base-200 min-h-screen">
   <div className="hero-content flex-col lg:flex-row-reverse">
@@ -45,6 +37,7 @@ const Login = () => {
     </div>
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
       <div className="card-body">
+      <form onSubmit={handleLogIn}>
         <fieldset className="fieldset">
           <label className="label">Email</label>
           <input type="email" className="input" placeholder="Email" />
@@ -53,6 +46,7 @@ const Login = () => {
           <div><a className="link link-hover">Forgot password?</a></div>
           <button className="btn btn-neutral mt-4">Login</button>
         </fieldset>
+        </form>
       </div>
     </div>
   </div>
